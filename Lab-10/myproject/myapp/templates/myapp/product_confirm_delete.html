@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Delete Product</title>
+    <style>
+        body { font-family: Arial, sans-serif; max-width: 500px; margin: 30px auto; background: #f0f0f0; }
+        .box { background: white; padding: 20px; border: 1px solid #ccc; }
+        button { padding: 10px 20px; background: #cc0000; color: white; border: none; cursor: pointer; }
+        a { display: inline-block; margin-left: 10px; }
+    </style>
+</head>
+<body>
+    <h1>Delete Product</h1>
+    <div class="box">
+        <p>Are you sure you want to delete <strong>{{ product.name }}</strong>?</p>
+        <form method="post">
+            {% csrf_token %}
+            <button type="submit">Yes, Delete</button>
+            <a href="{% url 'product_list' %}">Cancel</a>
+        </form>
+    </div>
+</body>
+</html>

@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        form {
+            display: flex;
+            flex-direction: column;
+            width: 500px;
+            margin: 20px;
+            padding: 20px;
+            border: 1px solid black;
+            border-radius: 5px;
+        }
+
+        label {
+            margin-bottom: 5px;
+        }
+
+        input[type="text"],
+        input[type="email"],
+        input[type="password"],
+        input[type="submit"] {
+            margin-bottom: 15px;
+            padding: 8px;
+            border: 1px solid #ccc;
+            border-radius: 3px;
+        }
+
+        button {
+            background-color: #4CAF50;
+            color: white;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #45a049;
+        }
+
+        #ff {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+    </style>
+</head>
+
+<body>
+    <div id="ff">
+        <form id="myForm">
+            <label for="email">Email : </label>
+            <input type="email" name="username" id="email" required><br>
+            <label for="pass">Password : </label>
+            <input type="password" name="password" id="pass" required><br>
+            <label for="cnfpass">Confirm Password : </label>
+            <input type="password" name="cnfpassword" id="cnfpass" required><br>
+
+            <label>Hobby (Max 3) :</label>
+            <div class="hobby-group">
+                <label>
+                    <input type="checkbox" name="hb" class="hobby" value="play"> Playing
+                </label>
+                <label>
+                    <input type="checkbox" name="hb" class="hobby" value="sing"> Singing
+                </label>
+                <label>
+                    <input type="checkbox" name="hb" class="hobby" value="teach"> Teaching
+                </label>
+                <label>
+                    <input type="checkbox" name="hb" class="hobby" value="dance"> Dancing
+                </label>
+                <label>
+                    <input type="checkbox" name="hb" class="hobby" value="Travel"> Travelling
+                </label>
+            </div>
+            <div id="checkboxWarning" class="warning"></div>
+            <button type="submit">Submit</button>
+        </form>
+        <div id="err">
+
+        </div>
+    </div>
+    <script>
+        const hobbyCheckboxes = document.querySelectorAll('.hobby');
+        const form = document.getElementById('myForm');
+        const warningDiv = document.getElementById('checkboxWarning');
+        const errDiv = document.getElementById('err');
+        const maxCheckboxes = 3;
+
+        function saveFormToStorage() {
+            const email = document.getElementById('email').value;
+            const password = document.getElementById('pass').value;
+            const cnfpassword = document.getElementById('cnfpass').value;
+            const hobbies = Array.from(document.querySelectorAll('.hobby:checked')).map(cb => cb.value);
+            
+            const formData = {
+                email: email,
+                password: password,
+                cnfpassword: cnfpassword,
+                hobbies: hobbies
+            };
+            
+            window.sessionStorage.setItem('formData', JSON.stringify(formData));
+        }
+
+
+        hobbyCheckboxes.forEach(checkbox => {
+            checkbox.addEventListener('change', function() {
+                const checkedCount = document.querySelectorAll('.hobby:checked').length;
+                if (checkedCount > maxCheckboxes) {
+                    this.checked = false;
+                    warningDiv.innerHTML = `You can select at most ${maxCheckboxes} hobbies!`;
+                    setTimeout(() => {
+                        warningDiv.innerHTML = '';
+                    }, 3000);
+                } else {
+                    warningDiv.innerHTML = '';
+                }
+            });
+        });
+
+        form.addEventListener('submit', function(e) {
+            e.preventDefault();
+            validateform();
+        });
+
+        function validateform() {
+            const pass = document.getElementById('pass');
+            const cnfpass = document.getElementById('cnfpass');
+            const checkedCount = document.querySelectorAll('.hobby:checked').length;
+
+            errDiv.innerHTML = '';
+
+            if (pass.value !== cnfpass.value) {
+                errDiv.innerHTML = 'Invalid Credentials! Passwords do not match.';
+                return false;
+            }
+
+            if (checkedCount === 0) {
+                errDiv.innerHTML = 'Please select at least one hobby.';
+                return false;
+            }
+
+            saveFormToStorage();
+            errDiv.innerHTML = '<span style="color: #27ae60;">Form submitted successfully! Data saved to sessionStorage.</span>';
+            return true;
+        }
+    </script>
+</body>
+
+</html>

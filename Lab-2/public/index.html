@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <h1>Welcome to The Server!</h1>
+    <div id="users">
+
+    </div>
+    <script>
+        let usersDiv = document.getElementById('users');
+        let users = fetch('http://localhost:4000/users')
+            .then(response => response.json())
+            .then(data => {
+                // console.log(data);
+                data.forEach(user => {
+                    let userElem = document.createElement('p');
+                    userElem.textContent = `ID: ${user.id}, Name: ${user.name}, Email: ${user.email}`;
+                    usersDiv.appendChild(userElem);
+                });
+            })
+            .catch(error => {
+                console.error('Error fetching users:', error);
+            });
+
+            let timeout;
+            function resetTimeout() {
+                clearTimeout(timeout);
+                timeout = setTimeout(() => {
+                    window.location.href = 'http://localhost:4000/users';
+                }, 5000);
+            }
+            window.onload = resetTimeout;
+            window.onmousemove = resetTimeout;
+            window.onmousedown = resetTimeout;
+            window.ontouchstart = resetTimeout;
+            window.onclick = resetTimeout;
+            window.onscroll = resetTimeout;
+
+    </script>
+</body>
+
+</html>
